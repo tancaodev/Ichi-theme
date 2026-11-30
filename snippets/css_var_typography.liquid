@@ -28,7 +28,7 @@
   if st[size_key] == 'custom'
     assign family = st[family_key] | default: 'heading'
     assign letter_spacing = st[letter_spacing_key] | default: 0 | divided_by: 100.0 | append: 'em'
-    echo '--' | append: prefix | append: '-font-family: var(--font-' | append: family | append: '-family);'
+    echo '--' | append: prefix | append: '-font-family: var(--font-' | append: family | append: '--family);'
     echo '--' | append: prefix | append: '-font-weight: ' | append: st[weight_key] | append: ';'
     echo '--' | append: prefix | append: '-letter-spacing: ' | append: letter_spacing | append: ';'
     echo '--' | append: prefix | append: '-text-transform: ' | append: st[transform_key] | append: ';'

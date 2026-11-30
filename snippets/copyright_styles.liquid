@@ -37,7 +37,7 @@
         assign line_height_key = 'copyright_line_height' | append: setting_suffix
         assign family = st.copyright_font_family | default: 'body'
 
-        assign font_family = 'var(--font-' | append: family | append: '-family)'
+        assign font_family = 'var(--font-' | append: family | append: '--family)'
         assign font_size = 'inherit'
         if st[font_size_key] != blank
           assign font_size = st[font_size_key] | divided_by: 16.0 | append: 'rem'
