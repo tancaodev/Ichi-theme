@@ -2,7 +2,12 @@
   {%- content_for 'blocks' -%}
 {%- endcapture -%}
 
-{% render 'snip_custom_section', component_settings: section.settings, component_id: section.id, children: children, section_index: section.index %}
+{% render 'snip_custom_section',
+  component_settings: section.settings,
+  component_id: section.id,
+  children: children,
+  section_index: section.index
+%}
 
 {% schema %}
 {
@@ -18,10 +23,7 @@
     }
   ],
   "disabled_on": {
-    "groups": [
-      "header",
-      "footer"
-    ]
+    "groups": ["header", "footer"]
   },
   "settings": [
     {
@@ -449,15 +451,7 @@
           "type": "blck_video"
         }
       },
-      "block_order": [
-        "heading",
-        "divider",
-        "spacer",
-        "icon",
-        "copyright",
-        "logo",
-        "video"
-      ]
+      "block_order": ["heading", "divider", "spacer", "icon", "copyright", "logo", "video"]
     }
   ]
 }
