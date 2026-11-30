@@ -288,6 +288,31 @@
     grid-column: 1 / -1;
   }
 
+  /* Bento layout: inset sections with 10px inline margin, edge top/bottom margin, gap and radius. */
+  body[data-section-layout='bento'] {
+    & .shopify-section {
+      width: calc(100% - var(--section-margin-inline, 0rem) * 2);
+      margin-inline: var(--section-margin-inline, 0rem);
+      border-radius: var(--section-radius, 0rem);
+    }
+
+    & .shopify-section:not(.shopify-section-group-header-group) {
+      overflow: clip;
+    }
+
+    & .shopify-section ~ .shopify-section {
+      margin-block-start: var(--section-spacing, 0rem);
+    }
+
+    & .shopify-section:nth-child(1 of .shopify-section) {
+      margin-block-start: var(--section-margin-block-edge, 0rem);
+    }
+
+    & .shopify-section:nth-last-child(1 of .shopify-section) {
+      margin-block-end: var(--section-margin-block-edge, 0rem);
+    }
+  }
+
   /* Constrained content box for elements outside the section grid (e.g. inside a full-width section). */
   .page-width {
     width: 100%;

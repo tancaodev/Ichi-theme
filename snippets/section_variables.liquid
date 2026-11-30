@@ -9,8 +9,9 @@
     10 → 10, 5, 2.5, 0 (mobile 10, 5, 2.5, 0)
     0  → 0
   The scale is exposed as `--radius-main/-small/-x-small/-2x-small` for every element.
-  Sections use the step chosen in `settings.section_radius` (or a custom value) only in the
-  Bento layout; Classic sections are square.
+  Bento layout applies section spacing, corner radius, 10px inline margin (`--section-margin-inline`),
+  and 10px top/bottom edge margin on the first and last sections (`--section-margin-block-edge`).
+  Classic sections have 0 spacing, margin and radius.
 
   @example
   {% style %}
@@ -55,12 +56,19 @@
       assign section_radius_mobile = 0
   endcase
 
-  if settings.section_layout != 'bento'
+  if settings.section_layout == 'bento'
+    assign section_spacing = settings.section_spacing
+    assign section_margin_inline = 10
+    assign section_margin_block_edge = 10
+  else
+    assign section_spacing = 0
+    assign section_margin_inline = 0
+    assign section_margin_block_edge = 0
     assign section_radius_desktop = 0
     assign section_radius_mobile = 0
   endif
 
-  assign sides = 'top,right,bottom,left' | split: ','
+  assign sides = 'block_start,block_end,inline_start,inline_end' | split: ','
 -%}
 
 :root {
@@ -68,13 +76,16 @@
   --{{ level }}: {{ scale_mobile[forloop.index0] | divided_by: 16.0 }}rem;
   {%- endfor %}
 
-  --section-spacing: {{ settings.section_spacing | divided_by: 16.0 }}rem;
+  --section-spacing: {{ section_spacing | divided_by: 16.0 }}rem;
   --section-gutter: {{ settings.section_gutter | divided_by: 16.0 }}rem;
   --section-radius: {{ section_radius_mobile | divided_by: 16.0 }}rem;
+  --section-margin-inline: {{ section_margin_inline | divided_by: 16.0 }}rem;
+  --section-margin-block-edge: {{ section_margin_block_edge | divided_by: 16.0 }}rem;
 
   {%- for side in sides %}
     {%- assign key = 'section_padding_' | append: side | append: '_mobile' %}
-  --section-padding-{{ side }}: {{ settings[key] | divided_by: 16.0 }}rem;
+    {%- assign css_side = side | replace: '_', '-' %}
+  --section-padding-{{ css_side }}: {{ settings[key] | divided_by: 16.0 }}rem;
   {%- endfor %}
 }
 
@@ -88,7 +99,8 @@
 
     {%- for side in sides %}
       {%- assign key = 'section_padding_' | append: side %}
-    --section-padding-{{ side }}: {{ settings[key] | divided_by: 16.0 }}rem;
+      {%- assign css_side = side | replace: '_', '-' %}
+    --section-padding-{{ css_side }}: {{ settings[key] | divided_by: 16.0 }}rem;
     {%- endfor %}
   }
 }

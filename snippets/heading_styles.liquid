@@ -20,7 +20,7 @@
 {% style %}
   #{{ heading_id }} {
     {{ instance_variables }}
-    --heading-highlight-font-family: var(--font-{{ highlight_family }}-family);
+    --heading-highlight-font-family: var(--font-{{ highlight_family }}--family);
     {%- if st.heading_highlight_color != blank %}
       --heading-highlight-color: {{ st.heading_highlight_color }};
     {%- endif %}

@@ -1542,7 +1542,6 @@
         "type": "select",
         "id": "section_layout",
         "label": "t:settings_schema.section.settings.section_layout.label",
-        "info": "t:settings_schema.section.settings.section_layout.info",
         "options": [
           {
             "value": "classic",
@@ -1564,7 +1563,8 @@
         "max": 200,
         "step": 2,
         "unit": "px",
-        "default": 4
+        "default": 4,
+        "visible_if": "{{ settings.section_layout == 'bento' }}"
       },
       {
         "type": "range",
@@ -1619,91 +1619,111 @@
       },
       {
         "type": "header",
-        "content": "t:settings_schema.section.headers.padding_desktop"
+        "content": "t:settings_schema.section.headers.padding"
+      },
+      {
+        "type": "select",
+        "id": "section_padding_device",
+        "label": "t:settings_schema.section.settings.section_padding_device.label",
+        "options": [
+          {
+            "value": "desktop",
+            "label": "t:settings_schema.section.settings.section_padding_device.options__desktop"
+          },
+          {
+            "value": "mobile",
+            "label": "t:settings_schema.section.settings.section_padding_device.options__mobile"
+          }
+        ],
+        "default": "desktop"
       },
       {
         "type": "range",
-        "id": "section_padding_top",
-        "label": "t:settings_schema.section.sides.top",
+        "id": "section_padding_block_start",
+        "label": "t:settings_schema.section.sides.block_start",
         "min": 0,
         "max": 400,
         "step": 4,
         "unit": "px",
-        "default": 20
+        "default": 20,
+        "visible_if": "{{ settings.section_padding_device == 'desktop' }}"
       },
       {
         "type": "range",
-        "id": "section_padding_bottom",
-        "label": "t:settings_schema.section.sides.bottom",
+        "id": "section_padding_block_end",
+        "label": "t:settings_schema.section.sides.block_end",
         "min": 0,
         "max": 400,
         "step": 4,
         "unit": "px",
-        "default": 20
+        "default": 20,
+        "visible_if": "{{ settings.section_padding_device == 'desktop' }}"
       },
       {
         "type": "range",
-        "id": "section_padding_left",
-        "label": "t:settings_schema.section.sides.left",
+        "id": "section_padding_inline_start",
+        "label": "t:settings_schema.section.sides.inline_start",
         "min": 0,
         "max": 400,
         "step": 4,
         "unit": "px",
-        "default": 20
+        "default": 20,
+        "visible_if": "{{ settings.section_padding_device == 'desktop' }}"
       },
       {
         "type": "range",
-        "id": "section_padding_right",
-        "label": "t:settings_schema.section.sides.right",
+        "id": "section_padding_inline_end",
+        "label": "t:settings_schema.section.sides.inline_end",
         "min": 0,
         "max": 400,
         "step": 4,
         "unit": "px",
-        "default": 20
-      },
-      {
-        "type": "header",
-        "content": "t:settings_schema.section.headers.padding_mobile"
+        "default": 20,
+        "visible_if": "{{ settings.section_padding_device == 'desktop' }}"
       },
       {
         "type": "range",
-        "id": "section_padding_top_mobile",
-        "label": "t:settings_schema.section.sides.top",
+        "id": "section_padding_block_start_mobile",
+        "label": "t:settings_schema.section.sides.block_start",
         "min": 0,
         "max": 400,
         "step": 4,
         "unit": "px",
-        "default": 16
+        "default": 16,
+        "visible_if": "{{ settings.section_padding_device == 'mobile' }}"
       },
       {
         "type": "range",
-        "id": "section_padding_bottom_mobile",
-        "label": "t:settings_schema.section.sides.bottom",
+        "id": "section_padding_block_end_mobile",
+        "label": "t:settings_schema.section.sides.block_end",
         "min": 0,
         "max": 400,
         "step": 4,
         "unit": "px",
-        "default": 16
+        "default": 16,
+        "visible_if": "{{ settings.section_padding_device == 'mobile' }}"
       },
       {
         "type": "range",
-        "id": "section_padding_left_mobile",
-        "label": "t:settings_schema.section.sides.left",
+        "id": "section_padding_inline_start_mobile",
+        "label": "t:settings_schema.section.sides.inline_start",
         "min": 0,
         "max": 20,
         "step": 1,
         "unit": "px",
-        "default": 16
+        "default": 16,
+        "visible_if": "{{ settings.section_padding_device == 'mobile' }}"
       },
       {
         "type": "range",
-        "id": "section_padding_right_mobile",
-        "label": "t:settings_schema.section.sides.right",
+        "id": "section_padding_inline_end_mobile",
+        "label": "t:settings_schema.section.sides.inline_end",
         "min": 0,
         "max": 20,
         "step": 1,
         "unit": "px",
-        "default": 16
+        "default": 16,
+        "visible_if": "{{ settings.section_padding_device == 'mobile' }}"
       }
     ]
   },
