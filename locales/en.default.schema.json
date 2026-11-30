@@ -729,15 +729,13 @@
     "section": {
       "headers": {
         "layout": "Layout",
-        "padding_desktop": "Padding desktop",
-        "padding_mobile": "Padding mobile"
+        "padding": "Padding"
       },
       "settings": {
         "section_layout": {
           "options__classic": "Classic",
           "options__bento": "Bento",
-          "label": "Layout",
-          "info": "Bento shows sections as rounded cards with a page margin."
+          "label": "Layout"
         },
         "section_spacing": {
           "label": "Spacing between sections",
@@ -757,13 +755,18 @@
         },
         "section_radius_custom": {
           "label": "Custom corner radius"
+        },
+        "section_padding_device": {
+          "label": "Device",
+          "options__desktop": "Desktop",
+          "options__mobile": "Mobile"
         }
       },
       "sides": {
-        "top": "Top",
-        "bottom": "Bottom",
-        "left": "Left",
-        "right": "Right"
+        "block_start": "Top",
+        "block_end": "Bottom",
+        "inline_start": "Left",
+        "inline_end": "Right"
       },
       "name": "Section"
     },
