@@ -34,7 +34,10 @@ Rules:
   ```css
   .heading { margin-block: var(--heading-margin-block, 0); }
   ```
-- **Naming:** `--<component>-<property>` for component variables (`--icon-size`, `--social-radius`); global tokens use the Skeleton names (`--color-background`, `--color-foreground`, `--font-primary--family`, `--page-width`).
+- **Naming:** `--<component>-<property>` for component variables (`--icon-size`, `--social-radius`). Global tokens use:
+  - Colors & layout: `--color-background`, `--color-foreground`, `--color-accent`, `--color-heading`, `--page-width`, `--page-margin`, `--radius-main` / `-small` / `-x-small` / `-2x-small`.
+  - Fonts (Skeleton style): `--font-<role>--<prop>` (`--font-body--family`, `--font-heading--family`, `--font-heading--weight`, `--font-highlight--family`).
+  - Type scale: `--<style>-font-size` / `-line-height` / `-letter-spacing` / `-font-weight` / `-text-transform` (`display`, `h1`–`h6`, `subheading`, `paragraph`, `description`, `label`).
 - **Colors are full values** (`#rrggbb`, `rgb()`), not the Dawn `r, g, b` triplet. For opacity use `color-mix()`:
   ```css
   border-color: color-mix(in srgb, var(--color-foreground) 15%, transparent);
@@ -48,7 +51,7 @@ Rules:
 
 All of these are supported by the browsers the Theme Store requires:
 - **Nesting** for component states and children, kept shallow (max 2–3 levels).
-- **`@layer`** to order reset → base → components → utilities, so component rules do not need extra specificity.
+- **`@layer`** in `critical.css` (`@layer reset, base, layout;`) so unlayered component CSS (`{% stylesheet %}`, section assets) and utilities win over defaults without extra specificity.
 - **`:has()`, `:is()`, `:where()`** instead of JS for parent/state styling. Use `:where()` to keep reset/base specificity at zero.
 - **Logical properties** (`margin-block`, `padding-inline`, `inset-inline-start`) for RTL support.
 - **`clamp()`** for fluid type/spacing; **container queries** (`@container`) for blocks whose layout depends on their slot rather than the viewport.
@@ -78,7 +81,7 @@ All of these are supported by the browsers the Theme Store requires:
 
   - Limits are in `%`, never `px`, so the visitor's browser font-size preference still applies (WCAG 1.4.4). The caps avoid tiny text on small laptops and oversized text on tablets.
   - Line-height and letter-spacing in `em` (unitless line-height is fine) so they follow the font size.
-  - Typography styles that differ on mobile get a `-mb` token (`--typo-h1-size-mb`) applied in the `max-width: 991.98px` query.
+  - Global responsive tokens (typography, radius, section padding, social sizes) are **mobile-first**: mobile values are output on `:root` and desktop values override them in `@media screen and (min-width: 992px)`. Per-instance variables use `-mobile` for the mobile base and the bare token on desktop (`--heading-font-size-mobile` → `--heading-font-size` from `992px`).
 - **Breakpoints** (desktop / mobile split at 992px):
   ```css
   @media screen and (max-width: 991.98px) { /* mobile + tablet */ }
@@ -89,7 +92,74 @@ All of these are supported by the browsers the Theme Store requires:
 
 ---
 
-## 6. Shipping and performance
+## 6. Spacing: padding, margin, gap
+
+Spacing has three levels. Each level only sets what the level above cannot know.
+
+| Level | Source | Variables |
+| :--- | :--- | :--- |
+| Global | Theme settings, output on `:root` by `css-variables` and `section_variables` | `--page-margin`, `--section-spacing`, `--section-gutter`, `--section-margin-inline`, `--section-margin-block-edge`, `--section-padding-block-start` / `-block-end` / `-inline-start` / `-inline-end`, `--paragraph-spacing` |
+| Section | Section settings, output per instance by `css_var_padding` | `--<prefix>-padding-<side>` and `-mobile` |
+| Block | Block settings, output per instance by `css_var_margin` (and `css_var_padding` when the block has a background or border) | `--<prefix>-margin-<side>` and `-mobile` |
+
+### Which property to use
+
+- **`gap`** for the space between siblings in a flex or grid container. Do not space siblings with margins on the children.
+- **`padding`** for the space inside a section or a block that has its own background, border or radius.
+- **`margin`** only for a merchant-set offset on one block. Static CSS does not add margins to a component's root, so blocks compose without double spacing.
+- The space between sections belongs to the layout (`--section-spacing` in `critical.css`), never to a section's own margin.
+
+### Per-instance helpers
+
+`css_var_padding` and `css_var_margin` read settings named by a prefix and output custom properties inside the instance's `{% style %}` rule:
+
+```liquid
+{% style %}
+  #{{ block_id }} {
+    {% render 'css_var_margin', component_settings: block.settings, prefix: 'heading' %}
+  }
+{% endstyle %}
+```
+
+- Setting ids: `<prefix>_margin_top|right|bottom|left` in px, converted to `rem` (`/ 16`) by the helper.
+- Optional `<prefix>_margin` checkbox: while it is off the helper outputs nothing, so the static CSS must carry a fallback.
+- Mobile: `<prefix>_margin_custom_mobile` switches to the `_mobile` setting ids. While it is off, the `-mobile` variables repeat the desktop values, so mobile inherits desktop without extra CSS.
+- Padding follows the same contract with `_padding` in place of `_margin`.
+
+Static CSS reads the `-mobile` variables as the base and the bare variables from `992px`:
+
+```css
+.heading {
+  margin: var(--heading-margin-top-mobile, 0) var(--heading-margin-right-mobile, 0)
+    var(--heading-margin-bottom-mobile, 0) var(--heading-margin-left-mobile, 0);
+
+  @media screen and (min-width: 992px) {
+    margin: var(--heading-margin-top, 0) var(--heading-margin-right, 0)
+      var(--heading-margin-bottom, 0) var(--heading-margin-left, 0);
+  }
+}
+```
+
+Rules:
+- **Fallbacks:** a block falls back to `0`. A section falls back to the global section padding, so a section without its own values still follows the theme setting: `padding-block-start: var(--<prefix>-padding-block-start, var(--section-padding-block-start))`.
+- **Margin sits on the element that carries the width** (the one with `block.shopify_attributes`). `css_var_layout` subtracts `--<prefix>-margin-left|right` from "fill" and pixel widths, so margin on an inner element breaks the width.
+- **No new spacing helper per component.** If a component needs padding or margin settings, use the two helpers with a new prefix.
+- **Do not add a setting for every gap.** Internal spacing of a component (icon to label, title to text) is static `rem` or `em` from the design. Add a setting only when a preset needs a different value.
+
+### Logical properties
+
+- Hard-coded spacing in static CSS always uses logical properties (`margin-block-start`, `padding-inline`), never `-left` / `-right`.
+- New settings and variables use logical sides, as the global section padding does: `<prefix>_padding_block_start`, `--<prefix>-padding-block-start`.
+- `css_var_padding` and `css_var_margin` still use physical sides (`top|right|bottom|left`). Keep one component consistent: read physical variables with the physical shorthand, as above. Do not map `left` to `inline-start` in the CSS alone, because the merchant's "Left" value would then flip in RTL. Moving a helper to logical sides means renaming the setting ids, the locale keys and the values stored in `templates/*.json` in the same change.
+
+### Values
+
+- Defaults and the spacing scale come from the Ichi Figma design system. Other themes may be read to understand a mechanism; their values, defaults and setting groups are not copied.
+- Mobile values are designed at the 393 frame, not derived by dividing desktop values.
+
+---
+
+## 7. Shipping and performance
 
 - **Do not minify** theme CSS. Theme Store requirements forbid minified `.css`/`.js` in the theme (except third-party libraries). Shopify's CDN serves assets compressed; measure Lighthouse on the theme as shipped.
 - Keep `critical.css` small: only what is needed above the fold on every template.

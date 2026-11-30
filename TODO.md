@@ -85,6 +85,7 @@ Còn lại:
 - [x] Khung mobile Figma là **393px** (đã xác nhận 2026-11-08).
 
 #### Việc khác trong Phase 1
+- [ ] Tham khảo **Arctos theme** về cách dựng layout HTML và setting padding, margin (ưu tiên thuộc tính logic `block_start`/`block_end`/`inline_start`/`inline_end` hỗ trợ RTL).
 - [ ] Snippet chưa có file nào gọi: `snip_share_links` (gọi khi làm block share ở Phase 2). `snip_icon`, `snip_icon_path`, `*_variables` đã được dùng.
 - [ ] `snip_icon_path`: Liquid complexity 139 > 120. Tách thành nhiều snippet hoặc dùng file SVG.
 - [ ] Viết lại `README.md` cho Ichi (hiện vẫn là README của Skeleton).

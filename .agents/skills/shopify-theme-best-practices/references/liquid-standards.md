@@ -16,7 +16,7 @@ When adding a feature or option to a component, determine the intended audience:
 
 ## 2. Component Design & Abstraction
 
-- **File Names:** Newly added files use `_` (never `-`) as the word separator, and sections, blocks and HTML-rendering snippets get a type prefix so they are distinguishable from Shopify Skeleton's original files. Skeleton files (`css-variables`, `meta-tags`, `image`, `hello-world`, `custom-section`, header/footer groups) keep their names.
+- **File Names:** Newly added files use `_` (never `-`) as the word separator, and sections, blocks and HTML-rendering snippets get a type prefix so they are distinguishable from Shopify Skeleton's original files. Skeleton files (`css-variables`, `meta-tags`, `image`, `hello-world`, header/footer groups) keep their names.
 
   | Type | Prefix | Example |
   | :--- | :--- | :--- |
